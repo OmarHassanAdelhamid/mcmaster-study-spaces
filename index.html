@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Study Spaces</title>
+
+    <!-- MATERIAL ICONS OUTLINED -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- HEADER BAR -->
+    <div class="top-bar">
+        <div class="left-icons">
+            <span class="material-icons-outlined icon-btn" onclick="openFilter()">filter_alt</span>
+            <span class="material-icons-outlined icon-btn" onclick="openSort()">sort</span>
+        </div>
+        <div class="right-icons">
+            <span class="material-icons-outlined icon-btn" onclick="navigate('add-place')">add</span>
+        </div>
+    </div>
+
+    <!-- SEARCH BAR -->
+    <div class="search-section">
+    <input type="text" id="searchInput" placeholder="Search places..."
+           onkeyup="searchPlaces()" onfocus="showSearchDropdown()">
+    <div id="searchDropdown" class="search-dropdown"></div>
+</div>
+
+
+    <!-- MAIN SCREENS -->
+    <div id="home" class="screen active"></div>
+    <div id="details" class="screen"></div>
+    <div id="favorites" class="screen"></div>
+    <div id="search" class="screen"></div>
+    <div id="add-place" class="screen"></div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="navigate('home')">
+            <span class="material-icons-outlined">home</span>
+            <p>Home</p>
+        </div>
+        <div class="nav-item" onclick="navigate('favorites')">
+            <span class="material-icons-outlined">favorite_border</span>
+            <p>Favorites</p>
+        </div>
+        <div class="nav-item" onclick="navigate('search')">
+            <span class="material-icons-outlined">search</span>
+            <p>Search</p>
+        </div>
+    </div>
+
+    <!-- FILTER POPUP -->
+    <div id="filterModal" class="modal-overlay">
+        <div class="modal-card">
+
+            <div class="modal-header">
+                <h3>Filter Study Places</h3>
+                <span class="material-icons-outlined close-btn" onclick="closeFilter()">close</span>
+            </div>
+
+            <div class="accordion">
+
+                <!-- Day & Time -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Day & Time</span>
+                        <span class="material-icons-outlined">expand_more</span>
+                    </div>
+                    <div class="accordion-content">
+                        <label>Select Day:</label>
+                        <select id="filterDay">
+                            <option value="today">Today</option>
+                            <option value="monday">Monday</option>
+                            <option value="tuesday">Tuesday</option>
+                            <option value="wednesday">Wednesday</option>
+                            <option value="thursday">Thursday</option>
+                            <option value="friday">Friday</option>
+                            <option value="saturday">Saturday</option>
+                            <option value="sunday">Sunday</option>
+                        </select>
+
+                        <label>Time Range:</label>
+                        <input type="range" id="startTime" min="0" max="24" value="8" oninput="updateTimeRange()">
+                        <input type="range" id="endTime" min="0" max="24" value="22" oninput="updateTimeRange()">
+
+                        <div id="timeDisplay">08:00 - 22:00</div>
+                    </div>
+                </div>
+
+                <!-- Environment -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Environment</span>
+                        <span class="material-icons-outlined">expand_more</span>
+                    </div>
+                    <div class="accordion-content">
+                        <label><input type="checkbox" id="quiet"> Quiet Zone</label>
+                        <label><input type="checkbox" id="lighting"> Natural Lighting</label>
+                    </div>
+                </div>
+
+                <!-- Amenities -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Amenities</span>
+                        <span class="material-icons-outlined">expand_more</span>
+                    </div>
+                    <div class="accordion-content">
+                        <label><input type="checkbox" id="outlets"> Power Outlets</label>
+                        <label><input type="checkbox" id="cafe"> Café</label>
+                        <label><input type="checkbox" id="vending"> Vending Machine</label>
+                        <label><input type="checkbox" id="printing"> Printing</label>
+                        <label><input type="checkbox" id="computers"> Computers</label>
+                    </div>
+                </div>
+
+                <!-- Seating -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Seating</span>
+                        <span class="material-icons-outlined">expand_more</span>
+                    </div>
+                    <div class="accordion-content">
+                        <label><input type="checkbox" id="groupTables"> Group Tables</label>
+                        <label><input type="checkbox" id="soloCarrels"> Solo Carrels</label>
+                        <label><input type="checkbox" id="whiteboards"> Whiteboards</label>
+                    </div>
+                </div>
+
+                <!-- Accessibility -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Accessibility</span>
+                        <span class="material-icons-outlined">expand_more</span>
+                    </div>
+                    <div class="accordion-content">
+                        <label><input type="checkbox" id="accessibility"> Accessible</label>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="clearFilters()">Clear</button>
+                <button class="btn-primary" onclick="applyFilters()">Apply</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SORT POPUP -->
+    <div id="sortModal" class="modal-overlay">
+        <div class="modal-card">
+
+            <div class="modal-header">
+                <h3>Sort Places</h3>
+                <span class="material-icons-outlined close-btn" onclick="closeSort()">close</span>
+            </div>
+
+            <div class="sort-options">
+                <label><input type="radio" name="sort" value="alpha"> Alphabetical (A-Z)</label>
+                <label><input type="radio" name="sort" value="crowd"> Crowdedness</label>
+                <label><input type="radio" name="sort" value="noise"> Noise</label>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="applySort()">Apply</button>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- MAIN JS -->
+<script src="js/app.js"></script>
+
+</body>
+</html>
